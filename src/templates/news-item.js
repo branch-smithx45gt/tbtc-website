@@ -4,44 +4,26 @@ import PropTypes from 'prop-types'
 import { graphql } from 'gatsby'
 
 import { App } from '../components'
+import { Article } from '../components/lib'
 
-import '../css/news-item.scss'
 
-export const NewsItemTemplate = ({ title, date, description, body }) => {
-
-    return <div className="news">
-        <div className="title">
-            News
-        </div>
-
-        <div className='divider'></div>
-
-        <div class="container">
-            <div className='news-item'>
-                <header>
-                    <div>{date}</div>
-                    <div>tBTC ANNOUNCEMENT</div>
-                </header>
-
-                <h2>
-                    {title}
-                </h2>
-
-                <div class='body' dangerouslySetInnerHTML={{ __html: body }} />
-            </div>
-        </div>
-    </div>
-}
+export const NewsItemTemplate = ({ title, date, body }) => (
+  <Article
+    className="news-item"
+    title={title}
+    date={date}
+    body={body} />
+)
 
 const NewsItem = ({ data }) => {
   const { markdownRemark: post } = data
 
   return <App>
     <NewsItemTemplate
-           date={post.frontmatter.date}
-           description={post.frontmatter.description}
-           body={post.html}
-           title={post.frontmatter.title} />
+      date={post.frontmatter.date}
+      description={post.frontmatter.description}
+      body={post.html}
+      title={post.frontmatter.title} />
   </App>
 }
 
